@@ -142,7 +142,6 @@ All are off by default.
 ## Known issues
 
 - This is an **open beta**. If something looks or sounds wrong, please open an issue with the log.
-- Movies are shown in 4:3, with bars at the sides.
 - At very wide aspect ratios (32:9) the button symbols can look blocky.
 - In a new game the HUD stays in the middle (4:3) until the first pickup; after that it sits at the screen's edges.
 - **FRAME RATE 120** needs a strong CPU; 60 is the safe choice.
