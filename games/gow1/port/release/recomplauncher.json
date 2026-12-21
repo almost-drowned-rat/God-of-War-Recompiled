@@ -1,0 +1,223 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "God of War Recompiled",
+  "repo": "almost-drowned-rat/God-of-War-Recompiled",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your disc image of God of War for the PS2, European release (SCES_531.33) - .chd or .iso",
+      "formats": [{ "type": "file", "extensions": ["chd", "iso"] }],
+      "check": { "iso9660": "SCES_531.33" }
+    }
+  ],
+  "prepare": {
+    "program": ["gow1_launcher.exe", "GoW1-x86_64.AppImage", "gow1_launcher"],
+    "args": ["--image={input:game}", "--go", "--no-start"],
+    "env": { "RECOMP_NO_DIALOGS": "1" },
+    "label": "Unpacking your disc, translating and compiling the game for your PC (a few minutes, only once)",
+    "keeps_copy": true,
+    "done": ["{install}/data/build/stamp.txt", "{install}/game/disc/disc.idx"]
+  },
+  "start": {
+    "program": ["gow1_launcher.exe", "GoW1-x86_64.AppImage", "gow1_launcher"]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{ "path": "{install}/pc_settings.ini" }]
+    }
+  ],
+  "folders": {
+    "saves": [{ "path": "{install}/memcard" }],
+    "logs": [{ "path": "{install}/data/logs" }]
+  },
+  "saves": ["{install}/memcard"],
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.3" } },
+    "linux": { "glibc": "2.35", "graphics": { "vulkan": "1.3" } }
+  },
+  "settings": [
+    {
+      "id": "display_mode", "label": "Display mode",
+      "help": "Windowed remembers its size and place, borderless lets you switch apps quickly, fullscreen gives the game the screen to itself. Alt+Enter switches in the game.",
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "off" } },
+        { "label": "Borderless", "set": { "fullscreen": "on", "fullscreen_mode": "borderless" } },
+        { "label": "Fullscreen", "set": { "fullscreen": "on", "fullscreen_mode": "fullscreen" } }
+      ],
+      "defaults": { "fullscreen": "off" }
+    },
+    {
+      "id": "aspect", "label": "Aspect ratio",
+      "help": "A wider picture: you see more of the world at the sides, nothing is stretched. 4:3 is the original.",
+      "choices": [
+        { "label": "4:3", "set": { "aspect": "4:3" } },
+        { "label": "16:9", "set": { "aspect": "16:9" } },
+        { "label": "16:10", "set": { "aspect": "16:10" } },
+        { "label": "21:9", "set": { "aspect": "21:9" } },
+        { "label": "32:9", "set": { "aspect": "32:9" } }
+      ],
+      "defaults": { "aspect": "4:3" }
+    },
+    {
+      "id": "frame_rate", "label": "Frame rate",
+      "help": "120 runs the game's logic at 120 per second: smoother on a 120 Hz screen, needs a strong CPU. 60 is the safe choice.",
+      "choices": [
+        { "label": "60", "set": { "logic_hz": "60" } },
+        { "label": "120", "set": { "logic_hz": "120" } }
+      ],
+      "defaults": { "logic_hz": "60" }
+    },
+    {
+      "id": "vsync", "label": "V-sync",
+      "help": "Waits for the screen's refresh: no tearing.",
+      "choices": [
+        { "label": "On", "set": { "vsync": "on" } },
+        { "label": "Off", "set": { "vsync": "off" } }
+      ],
+      "defaults": { "vsync": "on" }
+    },
+    {
+      "id": "antialiasing", "label": "Antialiasing",
+      "help": "Smoother edges.",
+      "choices": [
+        { "label": "Off", "set": { "antialiasing": "off" } },
+        { "label": "FXAA", "set": { "antialiasing": "fxaa" } },
+        { "label": "SMAA", "set": { "antialiasing": "smaa" } }
+      ],
+      "defaults": { "antialiasing": "off" }
+    },
+    {
+      "id": "anisotropic", "label": "Anisotropic filter",
+      "help": "Textures seen at a flat angle stay sharp.",
+      "choices": [
+        { "label": "Off", "set": { "anisotropic": "off" } },
+        { "label": "2x", "set": { "anisotropic": "2" } },
+        { "label": "4x", "set": { "anisotropic": "4" } },
+        { "label": "8x", "set": { "anisotropic": "8" } },
+        { "label": "16x", "set": { "anisotropic": "16" } }
+      ],
+      "defaults": { "anisotropic": "off" }
+    },
+    {
+      "id": "upscaling", "label": "Upscaling",
+      "help": "A picture drawn smaller than the window: filtered up, or AMD FSR 1 (sharper edges).",
+      "choices": [
+        { "label": "Bilinear", "set": { "upscaling": "linear" } },
+        { "label": "FSR", "set": { "upscaling": "fsr1" } }
+      ],
+      "defaults": { "upscaling": "linear" }
+    },
+    {
+      "id": "sharpening", "label": "Sharpening",
+      "help": "Sharper textures and details, with Bilinear or FSR.",
+      "choices": [
+        { "label": "Off", "set": { "sharpening": "off" } },
+        { "label": "Low", "set": { "sharpening": "low" } },
+        { "label": "Medium", "set": { "sharpening": "medium" } },
+        { "label": "High", "set": { "sharpening": "high" } },
+        { "label": "Max", "set": { "sharpening": "max" } }
+      ],
+      "defaults": { "sharpening": "off" }
+    },
+    {
+      "id": "texture_filtering", "label": "Texture filtering", "advanced": true,
+      "help": "Accurate filters textures exactly as the PS2, Fast by the graphics card (quicker, for weak graphics cards), Auto picks.",
+      "choices": [
+        { "label": "Auto", "set": { "texture_filtering": "auto" } },
+        { "label": "Accurate", "set": { "texture_filtering": "accurate" } },
+        { "label": "Fast", "set": { "texture_filtering": "fast" } }
+      ],
+      "defaults": { "texture_filtering": "auto" }
+    },
+    {
+      "id": "gow2_controls", "label": "God of War II controls",
+      "help": "R1 is the context button (grab, open, the prompts' R2), the Blade of Artemis moves to R2.",
+      "choices": [
+        { "label": "Off", "set": { "gow2_controls": "off" } },
+        { "label": "On", "set": { "gow2_controls": "on" } }
+      ],
+      "defaults": { "gow2_controls": "off" }
+    },
+    {
+      "id": "skip_cutscenes", "label": "Skip cutscenes",
+      "help": "Movies can be skipped on the first viewing too.",
+      "choices": [
+        { "label": "Off", "set": { "skip_cutscenes": "off" } },
+        { "label": "On", "set": { "skip_cutscenes": "on" } }
+      ],
+      "defaults": { "skip_cutscenes": "off" }
+    },
+    {
+      "id": "better_shadows", "label": "Better shadows",
+      "help": "The shadows' edges softened.",
+      "choices": [
+        { "label": "Off", "set": { "better_shadows": "off" } },
+        { "label": "On", "set": { "better_shadows": "on" } }
+      ],
+      "defaults": { "better_shadows": "off" }
+    },
+    {
+      "id": "natural_shadows", "label": "Natural shadows",
+      "help": "Shadows darken the floor by a share of its own brightness and keep its hue, instead of a flat grey.",
+      "choices": [
+        { "label": "Off", "set": { "natural_shadows": "off" } },
+        { "label": "On", "set": { "natural_shadows": "on" } }
+      ],
+      "defaults": { "natural_shadows": "off" }
+    },
+    {
+      "id": "blood_stays", "label": "Blood stays",
+      "help": "Blood on the floor stays longer before it fades.",
+      "choices": [
+        { "label": "Off", "set": { "blood_stays": "off" } },
+        { "label": "On", "set": { "blood_stays": "on" } }
+      ],
+      "defaults": { "blood_stays": "off" }
+    },
+    {
+      "id": "auto_qte", "label": "Auto QTE",
+      "help": "Button prompts: On counts any button as the right one, Auto passes them without input.",
+      "choices": [
+        { "label": "Off", "set": { "auto_qte": "off" } },
+        { "label": "On", "set": { "auto_qte": "on" } },
+        { "label": "Auto", "set": { "auto_qte": "auto" } }
+      ],
+      "defaults": { "auto_qte": "off" }
+    },
+    {
+      "id": "one_press_mash", "label": "Circle mash",
+      "help": "Mashing (doors, Poseidon's Rage, the Hydra's mast): On needs one press, Auto none.",
+      "choices": [
+        { "label": "Off", "set": { "one_press_mash": "off" } },
+        { "label": "On", "set": { "one_press_mash": "on" } },
+        { "label": "Auto", "set": { "one_press_mash": "auto" } }
+      ],
+      "defaults": { "one_press_mash": "off" }
+    },
+    {
+      "id": "one_press_hold", "label": "One press chests",
+      "help": "Chests: one press opens them, no holding.",
+      "choices": [
+        { "label": "Off", "set": { "one_press_hold": "off" } },
+        { "label": "On", "set": { "one_press_hold": "on" } }
+      ],
+      "defaults": { "one_press_hold": "off" }
+    },
+    {
+      "id": "instant_kick", "label": "No kick charge",
+      "help": "Kicking a crate: a short press kicks at full strength.",
+      "choices": [
+        { "label": "Off", "set": { "instant_kick": "off" } },
+        { "label": "On", "set": { "instant_kick": "on" } }
+      ],
+      "defaults": { "instant_kick": "off" }
+    }
+  ],
+  "actions": [
+    { "id": "saves", "label": "Memory card", "help": "The game's saves.", "open": "saves" },
+    { "id": "logs", "label": "Logs", "help": "What the last runs did (useful in a bug report).", "open": "logs" }
+  ]
+}

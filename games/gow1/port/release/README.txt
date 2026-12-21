@@ -1,0 +1,69 @@
+God of War - PC port, version {version}
+==================================================
+
+An unofficial, fan-made native Windows port of God of War (PS2). The game's
+PS2 program was translated to C++ and compiled for the PC; it runs on your
+computer directly, not in an emulator.
+
+This download contains NO game content. You need your own copy of the
+game: an ISO disc image you made from your own disc (SCES_531.33).
+Nothing of the game - no textures, sounds, music, movies or data - is
+included, and none is downloaded: everything comes from your disc image.
+
+Not affiliated with, endorsed by or sponsored by the game's publisher or
+developer. Its trademarks belong to their owners.
+
+This is an OPEN BETA: expect bugs.
+
+
+What you need
+-------------
+
+* Windows 10 or 11, 64-bit
+* A processor with AVX2
+* A graphics card with a Vulkan 1.3 driver
+* Your own disc image of God of War (SCES_531.33)
+
+
+Getting started
+---------------
+
+1. Unzip the zip into your game folder, somewhere you can write to (not
+   Program Files): the game keeps its saves and settings there.
+2. Start the launcher (gow1_launcher.exe). The first time, it asks for your
+   disc image and checks that it is the right disc.
+
+To update, unzip the new zip over the old folder: your saves and settings
+stay.
+
+Alt+Enter switches between a window and fullscreen.
+
+
+Controls
+--------
+
+A game controller works as a DualShock 2 (with rumble). Keyboard: arrow keys
+the D-pad, X Cross, C Circle, Z Square, V Triangle, Enter Start, Backspace
+Select, Q / E L1 / R1, 1 / 3 L2 / R2.
+
+
+Files beside the executable
+---------------------------
+
+  pc_settings.ini   your settings, and where your disc image is
+  memcard\          your memory card: the game's saves
+  *.log             what the last run did (useful in a bug report)
+
+
+Known issues
+------------
+
+- Movies are shown in 4:3, with bars at the sides.
+- At very wide aspect ratios (32:9) the button symbols can look blocky.
+- Frame rate 120 needs a strong CPU; 60 is the safe choice.
+
+
+Licences
+--------
+
+Third-party licences are in THIRD-PARTY-NOTICES.txt.
